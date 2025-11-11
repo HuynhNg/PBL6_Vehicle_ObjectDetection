@@ -1,0 +1,75 @@
+# ===================================================================
+#  .gitignore cho dự án Phân tích Giao thông (FastAPI + YOLO)
+# ===================================================================
+
+# --- Môi trường ảo ---
+# Bỏ qua toàn bộ thư mục môi trường ảo. Thư mục này chứa các thư viện
+# đã cài đặt, rất nặng và không nên được đưa vào Git.
+# Người khác có thể cài lại từ file requirements.txt.
+venv/
+.venv/
+
+# --- Dữ liệu do người dùng tạo và kết quả xử lý ---
+# TUYỆT ĐỐI KHÔNG đưa các video người dùng tải lên vào Git.
+# Điều này làm kho lưu trữ phình to rất nhanh và vi phạm quyền riêng tư.
+static/uploads/
+
+# Tương tự, các video đã qua xử lý là sản phẩm được tạo ra, không phải mã nguồn.
+static/processed/
+
+# MẸO: Nếu bạn muốn giữ lại các thư mục rỗng `uploads` và `processed` trong Git
+# để người khác biết cấu trúc, hãy tạo một file trống tên là `.gitkeep`
+# bên trong mỗi thư mục đó và bỏ comment hai dòng dưới đây:
+# !static/uploads/.gitkeep
+# !static/processed/.gitkeep
+
+
+# --- Mô hình Machine Learning ---
+# Các tệp mô hình (.pt, .pth, .weights, .onnx) thường rất nặng (hàng trăm MB).
+# Chúng nên được tải về riêng biệt, không lưu trữ trên Git.
+*.pt
+*.pth
+*.onnx
+*.weights
+
+
+# --- Tệp cache và tệp biên dịch của Python ---
+# Thư mục chứa các file .pyc được biên dịch sẵn.
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+# --- Tệp cấu hình của các Trình soạn thảo mã (IDE) ---
+# Tránh xung đột cài đặt giữa các thành viên trong nhóm.
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+
+# --- Tệp hệ điều hành ---
+# Các tệp rác do macOS và Windows tự tạo ra.
+.DS_Store
+Thumbs.db
+
+
+# --- Tệp build và phân phối ---
+# Thường được tạo ra khi bạn đóng gói dự án.
+/build/
+/dist/
+*.egg-info/
+
+
+# --- Tệp môi trường và secrets ---
+# Chứa các thông tin nhạy cảm như API keys, mật khẩu...
+# Rất quan trọng để bỏ qua tệp này vì lý do bảo mật.
+.env
+.env.*
+secrets.toml
+
+
+# --- Tệp Log ---
+# Các file ghi lại nhật ký hoạt động của ứng dụng.
+*.log
+logs/
